@@ -43,7 +43,7 @@ check("only November is revised",
 
 // --- SRD ---
 check("SRD Nov 2026 dates recorded", D.srd.november2026 === "23 and 25 November 2026");
-check("SRD Dec 2026 NOT invented (null)", D.srd.december2026 === null);
+check("SRD Dec 2026 confirmed 21-23 Dec", /21 to 23 December 2026/.test(D.srd.december2026));
 
 // --- Amounts ---
 const amt = Object.fromEntries(D.amounts.map(a => [a.id, a.amount]));
@@ -92,8 +92,8 @@ check("eligibility: other grant -> no", eligible([true, true, true, true, true])
 check("eligibility: income R624+ -> no", eligible([true, true, true, false, false]) === false);
 
 // --- Internal links resolve ---
-const htmlFiles = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
-check("12 HTML pages", htmlFiles.length === 12, "got " + htmlFiles.length);
+const htmlFiles = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && !f.startsWith("google"));
+check("13 HTML pages", htmlFiles.length === 13, "got " + htmlFiles.length);
 const allFiles = new Set();
 (function walk(dir) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -142,13 +142,13 @@ for (const f of allFiles) {
   const src = fs.readFileSync(path.join(ROOT, f), "utf8");
   if (/ca-pub-\d+/.test(src)) pubLeaks.push(f);
 }
-check("no AdSense pub ID hard-coded", pubLeaks.length === 0, pubLeaks.join(", "));
-check("no ads.txt yet", !allFiles.has("ads.txt"));
+check("AdSense pub ID only in config.js", pubLeaks.every(f => f === "config.js"), pubLeaks.join(", "));
+check("ads.txt authorises publisher", fs.readFileSync(path.join(ROOT, "ads.txt"), "utf8").includes("pub-2501534988977501"));
 
 // --- Sitemap covers all pages ---
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const sitemapMissing = htmlFiles.filter(f => !sitemap.includes(f === "index.html" ? "vercel.app/" : f));
-check("sitemap lists all 12 pages", sitemapMissing.length === 0, sitemapMissing.join(", "));
+check("sitemap lists all 13 pages", sitemapMissing.length === 0, sitemapMissing.join(", "));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

@@ -8,9 +8,10 @@
 //  - Budget 2026 (amounts from 1 April 2026; Foster Child R1,290 Apr-Sep 2026,
 //    R1,300 from 1 October 2026).
 // November 2026 SRD: paid 23 and 25 November 2026 (SASSA notice).
-// December 2026 SRD dates: NOT yet announced by SASSA — do not invent them.
+// December 2026 SRD: processed 21-23 December 2026, confirmed by SASSA
+// head of communications Paseka Letsatsi on 3 December 2026 (early, before Christmas).
 window.SASSA_DATA = {
-  lastChecked: "26 November 2026",
+  lastChecked: "14 December 2026",
   currentMonth: "December 2026",
   schedule: [
     { month: "April 2026",    older: "2026-04-02", disability: "2026-04-07", children: "2026-04-08", revised: false },
@@ -30,7 +31,7 @@ window.SASSA_DATA = {
   // SRD has no fixed day. SASSA announces the dates each month.
   srd: {
     november2026: "23 and 25 November 2026",
-    december2026: null, // not yet announced — shown as "not yet announced" on the site
+    december2026: "21 to 23 December 2026 (confirmed by SASSA on 3 December 2026; paid in batches, your own day shows on the official portal)",
     note: "The SRD grant is paid in batches during the last week of each month. There is no fixed day. Your own date is shown on the official SRD portal."
   },
   amounts: [
