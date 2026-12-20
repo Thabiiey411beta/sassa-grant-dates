@@ -43,7 +43,7 @@ check("only November is revised",
 
 // --- SRD ---
 check("SRD Nov 2026 dates recorded", D.srd.november2026 === "23 and 25 November 2026");
-check("SRD Dec 2026 confirmed 21-23 Dec", /21 to 23 December 2026/.test(D.srd.december2026));
+check("SRD Dec 2026 narrowed 22-23 Dec", /22 to 23 December 2026/.test(D.srd.december2026));
 
 // --- Amounts ---
 const amt = Object.fromEntries(D.amounts.map(a => [a.id, a.amount]));
